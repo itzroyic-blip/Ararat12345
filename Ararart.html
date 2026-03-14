@@ -1,0 +1,4092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="hy" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="ARARAT — Армянская социальная сеть нового поколения. Общайся, делись видео, создавай кланы и продвигай армянскую культуру">
+    <meta name="theme-color" content="#7c3aed">
+    <meta name="keywords" content="армянская соцсеть, ararat, армения, видео, кланы, армянский тикток">
+
+    <title>ARARAT — Армянская социальная сеть</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏔️%3C/text%3E%3C/svg%3E">
+
+    <!-- Библиотеки -->
+    <script src="https://unpkg.com/recordrtc@5.6.2/RecordRTC.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+
+    <style>
+        /* ========== СУПЕР-СБРОС И ПЕРЕМЕННЫЕ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            /* ЦВЕТА АРАРАТ — ГОРНАЯ ТЕМА */
+            --ararat-deep: #0a0f1e;
+            --ararat-dark: #151f2e;
+            --ararat-medium: #1e2a3a;
+            --ararat-light: #2a384b;
+            --ararat-surface: #213043;
+
+            /* Армянские цвета */
+            --armenian-red: #d90012;
+            --armenian-blue: #0033a0;
+            --armenian-orange: #f2a800;
+            --ararat-mountain: #8B5A2B;
+            --ararat-snow: #E8F0FE;
+
+            --ararat-primary: #7c3aed;
+            --ararat-primary-glow: #a78bfa;
+            --ararat-primary-dark: #5b21b6;
+            --ararat-accent: #f59e0b;
+            --ararat-accent-glow: #fbbf24;
+            --ararat-success: #10b981;
+            --ararat-danger: #ef4444;
+            --ararat-info: #3b82f6;
+            --ararat-warning: #f97316;
+
+            --ararat-text-primary: #f3f4f6;
+            --ararat-text-secondary: #9ca3af;
+            --ararat-text-tertiary: #6b7280;
+            --ararat-border: #374151;
+            --ararat-glow: 0 0 20px rgba(124, 58, 237, 0.3);
+            --ararat-glow-accent: 0 0 20px rgba(245, 158, 11, 0.3);
+
+            /* Анимации */
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Размеры */
+            --navbar-height: 80px;
+            --border-radius-card: 24px;
+            --border-radius-element: 16px;
+            --border-radius-small: 12px;
+
+            /* Тени */
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+            --glow-primary: 0 0 30px rgba(124, 58, 237, 0.5);
+            --glow-accent: 0 0 30px rgba(245, 158, 11, 0.5);
+        }
+
+        /* Светлая тема */
+        .theme-light {
+            --ararat-deep: #f8fafc;
+            --ararat-dark: #f1f5f9;
+            --ararat-medium: #e2e8f0;
+            --ararat-light: #cbd5e1;
+            --ararat-surface: #ffffff;
+            --ararat-primary: #7c3aed;
+            --ararat-primary-glow: #8b5cf6;
+            --ararat-text-primary: #0f172a;
+            --ararat-text-secondary: #334155;
+            --ararat-text-tertiary: #64748b;
+            --ararat-border: #e2e8f0;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --glow-primary: 0 0 30px rgba(124, 58, 237, 0.2);
+        }
+
+        /* ========== БАЗОВЫЕ СТИЛИ ========== */
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Armenian', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--ararat-deep);
+            color: var(--ararat-text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color var(--transition-normal), color var(--transition-normal);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Армянский орнамент на фоне */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(217, 0, 18, 0.02) 0px, rgba(217, 0, 18, 0.02) 2px, transparent 2px, transparent 10px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Армянский триколор в подвале */
+        .armenian-footer {
+            background: linear-gradient(90deg, var(--armenian-red) 0%, var(--armenian-red) 33.33%,
+                                              var(--armenian-blue) 33.33%, var(--armenian-blue) 66.66%,
+                                              var(--armenian-orange) 66.66%, var(--armenian-orange) 100%);
+            height: 4px;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;700&display=swap');
+
+        /* ========== УТИЛИТЫ ========== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Армянские классы */
+        .text-armenian {
+            font-family: 'Noto Sans Armenian', sans-serif;
+        }
+
+        .flag-armenia {
+            background: linear-gradient(90deg, #d90012 0%, #d90012 33.33%, #0033a0 33.33%, #0033a0 66.66%, #f2a800 66.66%, #f2a800 100%);
+            height: 20px;
+            width: 60px;
+            border-radius: 4px;
+        }
+
+        /* Сетка */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-cols-auto { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+        /* Flex */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-end { align-items: flex-end; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-around { justify-content: space-around; }
+        .justify-end { justify-content: flex-end; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1; }
+        .gap-1 { gap: 0.5rem; }
+        .gap-2 { gap: 1rem; }
+        .gap-3 { gap: 1.5rem; }
+        .gap-4 { gap: 2rem; }
+        .gap-5 { gap: 2.5rem; }
+
+        /* Отступы */
+        .m-0 { margin: 0; }
+        .m-1 { margin: 0.5rem; }
+        .m-2 { margin: 1rem; }
+        .m-3 { margin: 1.5rem; }
+        .m-4 { margin: 2rem; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
+        .mt-5 { margin-top: 2.5rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .mb-5 { margin-bottom: 2.5rem; }
+        .ml-auto { margin-left: auto; }
+        .mr-auto { margin-right: auto; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .p-1 { padding: 0.5rem; }
+        .p-2 { padding: 1rem; }
+        .p-3 { padding: 1.5rem; }
+        .p-4 { padding: 2rem; }
+        .p-5 { padding: 2.5rem; }
+
+        /* Текст */
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .text-primary { color: var(--ararat-text-primary); }
+        .text-secondary { color: var(--ararat-text-secondary); }
+        .text-tertiary { color: var(--ararat-text-tertiary); }
+        .text-accent { color: var(--ararat-accent); }
+        .text-success { color: var(--ararat-success); }
+        .text-danger { color: var(--ararat-danger); }
+        .text-armenian-red { color: var(--armenian-red); }
+        .text-armenian-blue { color: var(--armenian-blue); }
+        .text-armenian-orange { color: var(--armenian-orange); }
+
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+
+        .text-xs { font-size: 0.75rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-base { font-size: 1rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-3xl { font-size: 1.875rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .text-5xl { font-size: 3rem; }
+
+        /* Разное */
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .d-none { display: none !important; }
+        .d-block { display: block !important; }
+        .d-flex { display: flex !important; }
+        .d-grid { display: grid !important; }
+
+        .rounded-sm { border-radius: var(--border-radius-small); }
+        .rounded { border-radius: var(--border-radius-element); }
+        .rounded-lg { border-radius: var(--border-radius-card); }
+        .rounded-full { border-radius: 9999px; }
+
+        .shadow-sm { box-shadow: var(--shadow-sm); }
+        .shadow { box-shadow: var(--shadow-md); }
+        .shadow-lg { box-shadow: var(--shadow-lg); }
+        .shadow-xl { box-shadow: var(--shadow-xl); }
+        .glow { box-shadow: var(--glow-primary); }
+        .glow-accent { box-shadow: var(--glow-accent); }
+
+        /* ========== КОМПОНЕНТЫ ========== */
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-primary-dark));
+            color: white;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            min-height: 48px;
+            letter-spacing: 0.025em;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--ararat-primary-glow), var(--ararat-primary));
+            transition: left var(--transition-normal);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-primary);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-armenian {
+            background: linear-gradient(135deg, var(--armenian-red), var(--armenian-blue));
+        }
+
+        .btn-armenian::before {
+            background: linear-gradient(135deg, var(--armenian-orange), var(--armenian-red));
+        }
+
+        .btn-secondary {
+            background: var(--ararat-medium);
+            color: var(--ararat-text-primary);
+        }
+
+        .btn-secondary::before {
+            background: var(--ararat-light);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--ararat-primary);
+            color: var(--ararat-primary);
+        }
+
+        .btn-outline::before {
+            background: var(--ararat-primary);
+        }
+
+        .btn-outline:hover {
+            color: white;
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--ararat-accent), var(--ararat-warning));
+        }
+
+        .btn-accent::before {
+            background: linear-gradient(135deg, var(--ararat-accent-glow), var(--ararat-accent));
+        }
+
+        .btn-accent:hover {
+            box-shadow: var(--glow-accent);
+        }
+
+        .btn-danger {
+            background: var(--ararat-danger);
+        }
+
+        .btn-danger::before {
+            background: #dc2626;
+        }
+
+        .btn-sm {
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+            min-height: 40px;
+        }
+
+        .btn-lg {
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+            min-height: 56px;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Карточки */
+        .card {
+            background: var(--ararat-surface);
+            border: 1px solid var(--ararat-border);
+            border-radius: var(--border-radius-card);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: var(--border-radius-card);
+            padding: 2px;
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-accent));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-xl), var(--glow-primary);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card-glass {
+            background: rgba(33, 48, 67, 0.7);
+            backdrop-filter: blur(20px);
+        }
+
+        .card-armenian {
+            border: 2px solid transparent;
+            background: linear-gradient(var(--ararat-surface), var(--ararat-surface)) padding-box,
+                        linear-gradient(135deg, var(--armenian-red), var(--armenian-blue), var(--armenian-orange)) border-box;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--navbar-height);
+            background: rgba(21, 31, 46, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--ararat-border);
+            z-index: 1000;
+            transition: all var(--transition-normal);
+        }
+
+        .navbar.scrolled {
+            height: 70px;
+            background: var(--ararat-dark);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 2rem;
+            font-weight: 900;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all var(--transition-normal);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 20px var(--ararat-primary));
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            color: var(--ararat-text-primary);
+            text-decoration: none;
+            border-radius: 9999px;
+            transition: all var(--transition-normal);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .nav-link:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .nav-link:hover {
+            background: var(--ararat-medium);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-primary-dark));
+            color: white;
+            box-shadow: var(--glow-primary);
+        }
+
+        /* Поиск */
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+            margin: 0 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            background: var(--ararat-medium);
+            border: 2px solid transparent;
+            border-radius: 9999px;
+            color: var(--ararat-text-primary);
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--ararat-primary);
+            box-shadow: var(--glow-primary);
+            background: var(--ararat-surface);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ararat-text-tertiary);
+            font-size: 1.25rem;
+            pointer-events: none;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 0.5rem;
+            background: var(--ararat-surface);
+            border: 1px solid var(--ararat-border);
+            border-radius: var(--border-radius-element);
+            box-shadow: var(--shadow-xl);
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1001;
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            border-bottom: 1px solid var(--ararat-border);
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background: var(--ararat-medium);
+        }
+
+        /* Модальные окна */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--ararat-surface);
+            border: 1px solid var(--ararat-border);
+            border-radius: var(--border-radius-card);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl), var(--glow-primary);
+            transform: scale(0.9);
+            transition: transform var(--transition-normal);
+            position: relative;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--ararat-border);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--ararat-medium);
+            border: none;
+            color: var(--ararat-text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-normal);
+        }
+
+        .modal-close:hover {
+            background: var(--ararat-danger);
+            transform: rotate(90deg);
+            color: white;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--ararat-border);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Формы */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--ararat-text-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--ararat-medium);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius-element);
+            color: var(--ararat-text-primary);
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--ararat-primary);
+            box-shadow: var(--glow-primary);
+            background: var(--ararat-surface);
+        }
+
+        .form-control.error {
+            border-color: var(--ararat-danger);
+        }
+
+        .error-message {
+            color: var(--ararat-danger);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+            animation: shake 0.3s ease;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        /* Капча */
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--ararat-medium);
+            padding: 1rem;
+            border-radius: var(--border-radius-element);
+            margin-bottom: 1.5rem;
+        }
+
+        .captcha-image {
+            background: linear-gradient(135deg, var(--armenian-red), var(--armenian-blue));
+            color: white;
+            font-family: monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius-small);
+            letter-spacing: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .captcha-refresh {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--ararat-light);
+            border: none;
+            color: var(--ararat-text-primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .captcha-refresh:hover {
+            transform: rotate(180deg);
+            background: var(--ararat-primary);
+            color: white;
+        }
+
+        /* Чекбоксы и радио */
+        .checkbox, .radio {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox input, .radio input {
+            display: none;
+        }
+
+        .checkmark {
+            width: 20px;
+            height: 20px;
+            background: var(--ararat-medium);
+            border: 2px solid var(--ararat-border);
+            border-radius: 4px;
+            position: relative;
+            transition: all var(--transition-fast);
+        }
+
+        .radio .checkmark {
+            border-radius: 50%;
+        }
+
+        .checkbox input:checked ~ .checkmark,
+        .radio input:checked ~ .checkmark {
+            background: var(--ararat-primary);
+            border-color: var(--ararat-primary);
+        }
+
+        .checkbox input:checked ~ .checkmark::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 12px;
+        }
+
+        .radio input:checked ~ .checkmark::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* Тосты */
+        .toast-container {
+            position: fixed;
+            top: calc(var(--navbar-height) + 1rem);
+            right: 1rem;
+            z-index: 2100;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 350px;
+        }
+
+        .toast {
+            background: var(--ararat-surface);
+            border-left: 4px solid var(--ararat-primary);
+            border-radius: var(--border-radius-element);
+            padding: 1rem;
+            box-shadow: var(--shadow-lg), var(--glow-primary);
+            animation: slideInRight 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--ararat-border);
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+        }
+
+        .toast.success { border-left-color: var(--ararat-success); }
+        .toast.error { border-left-color: var(--ararat-danger); }
+        .toast.warning { border-left-color: var(--ararat-warning); }
+        .toast.info { border-left-color: var(--ararat-info); }
+
+        .toast-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .toast-message {
+            font-size: 0.875rem;
+            color: var(--ararat-text-secondary);
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--ararat-text-tertiary);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0 0.25rem;
+            transition: color var(--transition-fast);
+        }
+
+        .toast-close:hover {
+            color: var(--ararat-text-primary);
+        }
+
+        /* Загрузчик */
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 15, 30, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader-container.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid var(--ararat-border);
+            border-top-color: var(--armenian-red);
+            border-right-color: var(--armenian-blue);
+            border-bottom-color: var(--armenian-orange);
+            border-left-color: var(--ararat-primary-glow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: var(--glow-primary);
+        }
+
+        /* Посты */
+        .posts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .post {
+            background: var(--ararat-surface);
+            border: 1px solid var(--ararat-border);
+            border-radius: var(--border-radius-card);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+
+        .post:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg), var(--glow-primary);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--ararat-border);
+        }
+
+        .post-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            box-shadow: var(--glow-primary);
+            border: 2px solid var(--ararat-surface);
+        }
+
+        .post-info {
+            flex: 1;
+        }
+
+        .post-author {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--ararat-text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .post-date {
+            font-size: 0.875rem;
+            color: var(--ararat-text-tertiary);
+        }
+
+        .post-content {
+            padding: 1.5rem;
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        .post-media {
+            margin-top: 1rem;
+            border-radius: var(--border-radius-element);
+            overflow: hidden;
+        }
+
+        .post-media img,
+        .post-media video {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+
+        .post-media:hover img,
+        .post-media:hover video {
+            transform: scale(1.05);
+        }
+
+        .post-stats {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--ararat-border);
+            border-bottom: 1px solid var(--ararat-border);
+        }
+
+        .post-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--ararat-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .post-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+        }
+
+        .post-action {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: var(--ararat-medium);
+            border: none;
+            border-radius: 9999px;
+            color: var(--ararat-text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .post-action:hover {
+            background: var(--ararat-light);
+            color: var(--ararat-text-primary);
+            transform: translateY(-2px);
+        }
+
+        .post-action.liked {
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-accent));
+            color: white;
+        }
+
+        /* Видео плеер */
+        .video-player-container {
+            position: relative;
+            width: 100%;
+            background: #000;
+            border-radius: var(--border-radius-element);
+            overflow: hidden;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-player {
+            width: 100%;
+            height: auto;
+            max-height: 600px;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .video-player-container:hover .video-controls {
+            opacity: 1;
+        }
+
+        .video-progress {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .video-progress-filled {
+            height: 100%;
+            background: linear-gradient(90deg, var(--ararat-primary), var(--ararat-accent));
+            border-radius: 2px;
+            width: 0;
+            position: relative;
+        }
+
+        .video-progress-filled::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: var(--glow-primary);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .video-progress:hover .video-progress-filled::after {
+            opacity: 1;
+        }
+
+        .video-time {
+            color: white;
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+
+        .video-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .video-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Эмодзи грид */
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .emoji-btn {
+            aspect-ratio: 1;
+            font-size: 2rem;
+            background: var(--ararat-medium);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius-element);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emoji-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--ararat-primary);
+            background: var(--ararat-light);
+            box-shadow: var(--glow-primary);
+        }
+
+        .emoji-btn.active {
+            border-color: var(--ararat-primary);
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-accent));
+            box-shadow: var(--glow-primary);
+            transform: scale(1.1);
+        }
+
+        /* Сетка скриншотов */
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .screenshot-item {
+            position: relative;
+            border-radius: var(--border-radius-element);
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 16/9;
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+
+        .screenshot-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .screenshot-item:hover .screenshot-delete {
+            opacity: 1;
+        }
+
+        .screenshot-delete {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 30px;
+            height: 30px;
+            background: var(--ararat-danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        /* Бейджи */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-primary {
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-primary-dark));
+            color: white;
+            box-shadow: var(--glow-primary);
+        }
+
+        .badge-accent {
+            background: linear-gradient(135deg, var(--ararat-accent), var(--ararat-warning));
+            color: white;
+            box-shadow: var(--glow-accent);
+        }
+
+        .badge-armenian {
+            background: linear-gradient(90deg, var(--armenian-red), var(--armenian-blue), var(--armenian-orange));
+            color: white;
+        }
+
+        .badge-success {
+            background: var(--ararat-success);
+            color: white;
+        }
+
+        .badge-danger {
+            background: var(--ararat-danger);
+            color: white;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--ararat-primary), var(--ararat-accent));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: var(--shadow-xl), var(--glow-primary);
+            cursor: pointer;
+            z-index: 100;
+            transition: all var(--transition-normal);
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: var(--shadow-xl), var(--glow-accent);
+        }
+
+        .fab-menu {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            background: var(--ararat-surface);
+            border: 1px solid var(--ararat-border);
+            border-radius: var(--border-radius-element);
+            padding: 0.5rem;
+            box-shadow: var(--shadow-xl);
+            z-index: 99;
+            display: none;
+            min-width: 200px;
+        }
+
+        .fab-menu.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        .fab-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--ararat-text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: var(--border-radius-small);
+            transition: all var(--transition-fast);
+        }
+
+        .fab-menu-item:hover {
+            background: var(--ararat-medium);
+            transform: translateX(5px);
+        }
+
+        /* QR код */
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius-element);
+        }
+
+        #qrcode {
+            width: 200px;
+            height: 200px;
+        }
+
+        /* Карусель */
+        .carousel {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: var(--border-radius-element);
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            flex: 0 0 100%;
+            min-width: 100%;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .carousel-control:hover {
+            background: var(--ararat-primary);
+        }
+
+        .carousel-control.prev {
+            left: 1rem;
+        }
+
+        .carousel-control.next {
+            right: 1rem;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .carousel-dot.active {
+            background: var(--ararat-primary);
+            transform: scale(1.2);
+        }
+
+        /* Правила и условия */
+        .terms-box {
+            background: var(--ararat-medium);
+            border-radius: var(--border-radius-element);
+            padding: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            border: 1px solid var(--ararat-border);
+        }
+
+        .terms-box h4 {
+            color: var(--ararat-primary);
+            margin: 1rem 0 0.5rem;
+        }
+
+        .terms-box h4:first-child {
+            margin-top: 0;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .grid-cols-4 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .grid-cols-3, .grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar-content {
+                padding: 0 1rem;
+            }
+
+            .nav-link span:not(:first-child) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --navbar-height: 70px;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .search-container {
+                max-width: 200px;
+            }
+
+            .fab {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .fab-menu {
+                bottom: 5rem;
+                right: 1rem;
+            }
+
+            .modal-content {
+                margin: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-container {
+                display: none;
+            }
+
+            .nav-links {
+                gap: 0.25rem;
+            }
+
+            .nav-link {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+    <!-- Армянский триколор вверху -->
+    <div class="armenian-footer"></div>
+
+    <!-- Загрузчик -->
+    <div id="loader" class="loader-container">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Тосты -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Навигация -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="flex items-center gap-2">
+                <button id="menuToggle" class="btn btn-secondary btn-sm" style="width: 44px; padding: 0;">
+                    ☰
+                </button>
+                <a href="#" class="logo" onclick="showHome()">
+                    🏔️ ARARAT
+                </a>
+            </div>
+
+            <!-- Поиск -->
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" class="search-input" placeholder="Որոնել...">
+                <div id="searchResults" class="search-results"></div>
+            </div>
+
+            <!-- Навигация -->
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" onclick="showHome()"><span>🏠</span><span>Գլխավոր</span></a></li>
+                <li><a href="#" class="nav-link" onclick="showFeed()"><span>📱</span><span>Լента</span></a></li>
+                <li><a href="#" class="nav-link" onclick="showVideos()"><span>🎥</span><span>Տեսանյութ</span></a></li>
+                <li><a href="#" class="nav-link" onclick="showClans()"><span>🎭</span><span>Կլաններ</span></a></li>
+                <li><a href="#" class="nav-link" onclick="showArmenianStories()"><span>🏛️</span><span>Պատմություն</span></a></li>
+
+                <!-- Язык -->
+                <li class="dropdown">
+                    <button class="nav-link" onclick="toggleLanguageMenu()">
+                        <span id="currentLang">🇦🇲</span>
+                    </button>
+                    <div id="languageMenu" class="card" style="position: absolute; display: none; margin-top: 0.5rem; z-index: 1001; min-width: 150px;">
+                        <div style="padding: 0.5rem;">
+                            <button class="flex items-center gap-2 w-full p-2" onclick="changeLanguage('hy')" style="background: none; border: none; cursor: pointer; border-radius: 8px;">
+                                <span>🇦🇲</span> Հայերեն
+                            </button>
+                            <button class="flex items-center gap-2 w-full p-2" onclick="changeLanguage('ru')" style="background: none; border: none; cursor: pointer; border-radius: 8px;">
+                                <span>🇷🇺</span> Русский
+                            </button>
+                            <button class="flex items-center gap-2 w-full p-2" onclick="changeLanguage('en')" style="background: none; border: none; cursor: pointer; border-radius: 8px;">
+                                <span>🇺🇸</span> English
+                            </button>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Тема -->
+                <li>
+                    <button class="nav-link" onclick="toggleTheme()">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </li>
+
+                <!-- Авторизация -->
+                <li id="authNav"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content" style="margin-top: var(--navbar-height); min-height: calc(100vh - var(--navbar-height)); padding: 2rem 0 4rem;">
+        <div class="container">
+            <div id="contentArea">
+                <!-- Динамический контент -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Кнопка создания -->
+    <button class="fab" onclick="toggleCreateMenu()">+</button>
+
+    <!-- Меню создания -->
+    <div id="createMenu" class="fab-menu">
+        <button class="fab-menu-item" onclick="showCreatePost()">
+            <span>📝</span> Նոր գրառում
+        </button>
+        <button class="fab-menu-item" onclick="showRecordVideo()">
+            <span>🎥</span> Տեսանյութ
+        </button>
+        <button class="fab-menu-item" onclick="showUploadVideo()">
+            <span>📤</span> Վերբեռնել
+        </button>
+        <button class="fab-menu-item" onclick="takeScreenshot()">
+            <span>📸</span> Սքրինշոթ
+        </button>
+        <button class="fab-menu-item" onclick="createArmenianStory()">
+            <span>🏛️</span> Պատմություն
+        </button>
+    </div>
+
+    <!-- Модальное окно: Регистрация -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">📝 Գրանցում ARARAT-ում</h2>
+                <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="registerStep1">
+                    <div class="form-group">
+                        <label class="form-label">Ընտրեք էմոջի</label>
+                        <div class="emoji-grid" id="emojiGrid"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Օգտանուն</label>
+                        <input type="text" id="username" class="form-control" placeholder="@օգտանուն">
+                        <div id="usernameError" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Անուն</label>
+                        <input type="text" id="displayName" class="form-control" placeholder="Ձեր անունը">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Հեռախոս</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="+374 XX XXX XXX">
+                    </div>
+                </div>
+
+                <div id="registerStep2" class="d-none">
+                    <div class="form-group">
+                        <label class="form-label">Գաղտնաբառ</label>
+                        <input type="password" id="password" class="form-control" placeholder="Նվազագույնը 8 նիշ">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Կրկնել գաղտնաբառը</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Կրկնել">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Էլ. փոստ</label>
+                        <input type="email" id="email" class="form-control" placeholder="email@example.com">
+                    </div>
+
+                    <!-- Капча для защиты от ботов -->
+                    <div class="captcha-container">
+                        <div id="captchaText" class="captcha-image">ABC123</div>
+                        <button type="button" class="captcha-refresh" onclick="refreshCaptcha()">↻</button>
+                        <input type="text" id="captchaInput" class="form-control" placeholder="Մուտքագրեք կոդը" style="flex: 1;">
+                    </div>
+
+                    <!-- Согласие с правилами -->
+                    <label class="checkbox mb-2">
+                        <input type="checkbox" id="agreeTerms">
+                        <span class="checkmark"></span>
+                        <span>Համաձայն եմ <a href="#" onclick="showTerms()">օգտագործման պայմաններին</a></span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('registerModal')">Չեղարկել</button>
+                <button id="registerNextBtn" class="btn" onclick="nextStep()">Հաջորդ</button>
+                <button id="registerBackBtn" class="btn btn-secondary d-none" onclick="prevStep()">Հետ</button>
+                <button id="registerBtn" class="btn d-none" onclick="register()">Գրանցվել</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Вход -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🔐 Մուտք ARARAT</h2>
+                <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Օգտանուն կամ էլ. փոստ</label>
+                    <input type="text" id="loginInput" class="form-control" placeholder="Մուտքագրեք">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Գաղտնաբառ</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="*******">
+                </div>
+
+                <!-- 2FA (для будущей интеграции) -->
+                <div id="twoFactorSection" class="d-none">
+                    <label class="form-label">2FA կոդ</label>
+                    <input type="text" id="twoFactorCode" class="form-control" placeholder="000000">
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        <span>Հիշել</span>
+                    </label>
+                    <a href="#" style="color: var(--ararat-primary);" onclick="showForgotPassword()">Մոռացե՞լ եք գաղտնաբառը</a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('loginModal')">Չեղարկել</button>
+                <button class="btn" onclick="login()">Մուտք</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Правила и условия -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">📜 Օգտագործման պայմաններ</h2>
+                <button class="modal-close" onclick="closeModal('termsModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="terms-box">
+                    <h4>1. Ընդհանուր դրույթներ</h4>
+                    <p>Բարի գալուստ ARARAT սոցիալական ցանց: Օգտագործելով մեր հարթակը, Դուք համաձայնում եք ստորև նշված պայմաններին:</p>
+
+                    <h4>2. Գրանցում և անվտանգություն</h4>
+                    <p>2.1. Գրանցվելիս Դուք պարտավորվում եք տրամադրել ճշմարիտ տվյալներ:<br>
+                    2.2. Արգելվում է մեկից ավելի հաշիվ ստեղծել:<br>
+                    2.3. Դուք պատասխանատվություն եք կրում Ձեր գաղտնաբառի գաղտնիության համար:</p>
+
+                    <h4>3. Օգտագործման կանոններ</h4>
+                    <p>3.1. Արգելվում է վիրավորական, ատելություն հրահրող բովանդակություն տարածել:<br>
+                    3.2. Արգելվում է սպամ և գովազդ առանց համաձայնության:<br>
+                    3.3. Հարգեք այլ օգտատերերի հեղինակային իրավունքները:</p>
+
+                    <h4>4. Արմենիայի մասին</h4>
+                    <p>4.1. ARARAT-ը հպարտությամբ ներկայացնում է հայկական մշակույթը:<br>
+                    4.2. Մենք խրախուսում ենք հայկական բովանդակության տարածումը:<br>
+                    4.3. Պատմական և մշակութային ժառանգության պահպանումը մեր առաջնահերթությունն է:</p>
+
+                    <h4>5. Պատասխանատվություն</h4>
+                    <p>5.1. Մենք իրավունք ենք վերապահում ջնջել կանոնները խախտող բովանդակությունը:<br>
+                    5.2. Ծայրահեղ դեպքերում հաշիվը կարող է արգելափակվել:<br>
+                    5.3. Բողոքարկումների համար դիմեք աջակցության ծառայությանը:</p>
+
+                    <h4>6. Գաղտնիության քաղաքականություն</h4>
+                    <p>6.1. Մենք պաշտպանում ենք Ձեր անձնական տվյալները:<br>
+                    6.2. Տվյալները չեն փոխանցվում երրորդ կողմերին առանց Ձեր համաձայնության:<br>
+                    6.3. Դուք կարող եք ջնջել Ձեր հաշիվը ցանկացած պահի:</p>
+
+                    <h4>7. Կապ</h4>
+                    <p>📧 support@ararat.social<br>
+                    📍 Երևան, Հայաստան<br>
+                    🌐 www.ararat.social</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('termsModal')">Փակել</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Создание поста -->
+    <div id="createPostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">📝 Նոր գրառում</h2>
+                <button class="modal-close" onclick="closeModal('createPostModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <textarea id="postContent" class="form-control" placeholder="Ի՞նչ նորություն կա" rows="4" maxlength="1000"></textarea>
+                    <div class="flex justify-between items-center mt-1">
+                        <span id="charCount" class="text-tertiary text-sm">0/1000</span>
+                        <select id="postVisibility" class="form-control" style="width: auto; padding: 0.5rem;">
+                            <option value="public">🌍 Հանրային</option>
+                            <option value="friends">👥 Ընկերներ</option>
+                            <option value="clan">🎭 Կլան</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="mediaPreview" class="screenshots-grid mb-3"></div>
+
+                <div class="flex gap-2 flex-wrap">
+                    <button class="btn btn-secondary btn-sm" onclick="addImageToPost()">📷 Նկար</button>
+                    <button class="btn btn-secondary btn-sm" onclick="addVideoToPost()">🎥 Տեսանյութ</button>
+                    <button class="btn btn-secondary btn-sm" onclick="takeScreenshot()">📸 Սքրինշոթ</button>
+                    <button class="btn btn-secondary btn-sm" onclick="addArmenianPattern()">🏛️ Հայկական</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('createPostModal')">Չեղարկել</button>
+                <button class="btn" onclick="createPost()">Հրապարակել</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Запись видео -->
+    <div id="recordVideoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🎥 Տեսանյութի ձայնագրություն</h2>
+                <button class="modal-close" onclick="closeRecordModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-player-container mb-3">
+                    <video id="cameraPreview" class="video-player" autoplay muted></video>
+                    <div class="video-controls">
+                        <button id="recordBtn" class="video-btn btn-danger" onclick="toggleRecording()">●</button>
+                        <div class="video-progress">
+                            <div class="video-progress-filled" style="width: 0%;"></div>
+                        </div>
+                        <div id="timer" class="video-time">00:00</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Վերնագիր</label>
+                    <input type="text" id="recordTitle" class="form-control" placeholder="Իմ տեսանյութը">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Նկարագրություն</label>
+                    <textarea id="recordDescription" class="form-control" rows="2" placeholder="Նկարագրություն"></textarea>
+                </div>
+
+                <div class="flex gap-4 mb-4">
+                    <label class="checkbox">
+                        <input type="checkbox" id="firstTake">
+                        <span class="checkmark"></span>
+                        <span>🎬 Առաջին դուբլ</span>
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="armenianContent">
+                        <span class="checkmark"></span>
+                        <span>🏛️ Հայկական բովանդակություն</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeRecordModal()">Չեղարկել</button>
+                <button class="btn" onclick="saveRecordedVideo()" id="saveBtn" disabled>Պահպանել</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Просмотр видео -->
+    <div id="videoPlayerModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2 id="videoModalTitle" class="modal-title">Տեսանյութ</h2>
+                <button class="modal-close" onclick="closeModal('videoPlayerModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-player-container mb-3">
+                    <video id="videoPlayer" class="video-player" controls></video>
+                    <div id="firstTakeBadge" class="badge badge-accent" style="position: absolute; top: 1rem; left: 1rem; display: none;">🎬 First Take</div>
+                    <div id="armenianBadge" class="badge badge-armenian" style="position: absolute; top: 1rem; right: 1rem; display: none;">🇦🇲 Հայկական</div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="post-avatar" id="videoAuthorAvatar" style="width: 50px; height: 50px; font-size: 1.5rem;">😊</div>
+                    <div>
+                        <div class="font-bold" id="videoAuthorName">Հեղինակ</div>
+                        <div class="text-tertiary text-sm" id="videoUploadDate"></div>
+                    </div>
+                    <button class="btn btn-outline btn-sm ml-auto" onclick="toggleFollow()" id="followBtn">Հետևել</button>
+                </div>
+
+                <p id="videoDescription" class="mb-3"></p>
+
+                <div class="flex gap-4 mb-3">
+                    <button class="post-action" onclick="toggleVideoLike()" id="likeBtn">
+                        <span id="likeIcon">🤍</span>
+                        <span id="likeCount">0</span>
+                    </button>
+                    <button class="post-action" onclick="showComments()">
+                        <span>💬</span>
+                        <span id="commentCount">0</span>
+                    </button>
+                    <button class="post-action" onclick="shareVideo()">
+                        <span>🔄</span>
+                        <span>Կիսվել</span>
+                    </button>
+                    <button class="post-action" onclick="showQRCode()">
+                        <span>📱</span>
+                        <span>QR</span>
+                    </button>
+                </div>
+
+                <div class="flex gap-2">
+                    <input type="text" class="form-control flex-1" placeholder="Ավելացնել մեկնաբանություն..." id="commentInput">
+                    <button class="btn" onclick="addComment()">Ուղարկել</button>
+                </div>
+
+                <div id="commentsSection" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: QR код -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2 class="modal-title">📱 Կիսվել</h2>
+                <button class="modal-close" onclick="closeModal('qrModal')">×</button>
+            </div>
+            <div class="modal-body text-center">
+                <div id="qrcode" class="qr-container"></div>
+                <p class="mt-3">Սկանավորեք QR կոդը և կիսվեք այս բովանդակությամբ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Загрузка видео -->
+    <div id="uploadVideoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">📤 Վերբեռնել տեսանյութ</h2>
+                <button class="modal-close" onclick="closeModal('uploadVideoModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Ընտրեք ֆայլ</label>
+                    <input type="file" id="videoFile" class="form-control" accept="video/*" onchange="previewUploadVideo()">
+                </div>
+
+                <div id="uploadPreview" class="video-player-container mb-3 d-none">
+                    <video id="uploadPreviewVideo" class="video-player" controls></video>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Վերնագիր</label>
+                    <input type="text" id="uploadTitle" class="form-control" placeholder="Վերնագիր">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Նկարագրություն</label>
+                    <textarea id="uploadDescription" class="form-control" rows="3" placeholder="Նկարագրություն"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Թեգեր (բաժանել ստորակետով)</label>
+                    <input type="text" id="uploadTags" class="form-control" placeholder="հայաստան, երևան, մշակույթ">
+                </div>
+
+                <div class="flex gap-4 mb-4">
+                    <label class="checkbox">
+                        <input type="checkbox" id="uploadFirstTake">
+                        <span class="checkmark"></span>
+                        <span>🎬 Առաջին դուբլ</span>
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="uploadArmenian">
+                        <span class="checkmark"></span>
+                        <span>🇦🇲 Հայկական</span>
+                    </label>
+                </div>
+
+                <div id="uploadProgress" class="d-none">
+                    <div class="flex justify-between mb-1">
+                        <span class="text-tertiary">Բեռնում...</span>
+                        <span id="uploadPercent" class="text-primary">0%</span>
+                    </div>
+                    <div style="height: 8px; background: var(--ararat-medium); border-radius: 4px; overflow: hidden;">
+                        <div id="progressBar" style="height: 100%; background: linear-gradient(90deg, var(--ararat-primary), var(--ararat-accent)); width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('uploadVideoModal')">Չեղարկել</button>
+                <button class="btn" onclick="uploadVideo()" id="uploadBtn">Վերբեռնել</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Армянская история -->
+    <div id="armenianStoryModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 class="modal-title">🏛️ Հայկական պատմություն</h2>
+                <button class="modal-close" onclick="closeModal('armenianStoryModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="storyCarousel" class="carousel mb-3">
+                    <div class="carousel-inner" id="carouselInner">
+                        <div class="carousel-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Mount_Ararat_and_the_Yerevan_skyline.jpg/1200px-Mount_Ararat_and_the_Yerevan_skyline.jpg" alt="Ararat">
+                            <div style="position: absolute; bottom: 2rem; left: 1rem; right: 1rem; background: rgba(0,0,0,0.7); padding: 1rem; border-radius: 8px;">
+                                <h3>Արարատ լեռ</h3>
+                                <p>Հայկական լեռ, հայ ժողովրդի սուրբ խորհրդանիշ</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Echmiadzin_Cathedral_%282%29.jpg/1200px-Echmiadzin_Cathedral_%282%29.jpg" alt="Echmiadzin">
+                            <div style="position: absolute; bottom: 2rem; left: 1rem; right: 1rem; background: rgba(0,0,0,0.7); padding: 1rem; border-radius: 8px;">
+                                <h3>Էջմիածնի Մայր Տաճար</h3>
+                                <p>Հայ Առաքելական եկեղեցու կենտրոն</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Garni_Temple_%28side_view%29.jpg/1200px-Garni_Temple_%28side_view%29.jpg" alt="Garni">
+                            <div style="position: absolute; bottom: 2rem; left: 1rem; right: 1rem; background: rgba(0,0,0,0.7); padding: 1rem; border-radius: 8px;">
+                                <h3>Գառնու տաճար</h3>
+                                <p>Հայաստանի հեթանոսական ժառանգություն</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Khor_Virap_%28cropped%29.jpg/1200px-Khor_Virap_%28cropped%29.jpg" alt="Khor Virap">
+                            <div style="position: absolute; bottom: 2rem; left: 1rem; right: 1rem; background: rgba(0,0,0,0.7); padding: 1rem; border-radius: 8px;">
+                                <h3>Խոր Վիրապ</h3>
+                                <p>Արարատ լեռան ամենագեղեցիկ տեսարանը</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control prev" onclick="changeSlide(-1)">❮</button>
+                    <button class="carousel-control next" onclick="changeSlide(1)">❯</button>
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        <span class="carousel-dot active" onclick="goToSlide(0)"></span>
+                        <span class="carousel-dot" onclick="goToSlide(1)"></span>
+                        <span class="carousel-dot" onclick="goToSlide(2)"></span>
+                        <span class="carousel-dot" onclick="goToSlide(3)"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <button class="btn btn-sm btn-outline" onclick="showArmenianFacts()">📜 Փաստեր</button>
+                    <button class="btn btn-sm btn-outline" onclick="showArmenianHeroes()">🦸 Հերոսներ</button>
+                    <button class="btn btn-sm btn-outline" onclick="showArmenianCulture()">🎭 Մշակույթ</button>
+                </div>
+
+                <div id="armenianContent" class="p-3 bg-ararat-medium rounded">
+                    <h3 class="text-gradient mb-2">Հայաստանի մասին</h3>
+                    <p>Հայաստանը առաջին երկիրն է, որը քրիստոնեությունը ընդունել է որպես պետական կրոն (301 թ.):</p>
+                    <p>Հայոց այբուբենը ստեղծվել է 405 թ. Մեսրոպ Մաշտոցի կողմից և ունի 39 տառ:</p>
+                    <p>Արարատ լեռը համարվում է հայ ժողովրդի սուրբ խորհրդանիշը, չնայած գտնվում է Թուրքիայի տարածքում:</p>
+                    <p>Հայկական խաչքարերը ՅՈՒՆԵՍԿՕ-ի համաշխարհային ժառանգության ցանկում են:</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ARARAT 3.0 — Армянская социальная сеть ====================
+        // Версия: 3.0
+        // Подготовка для Python бэкенда (API совместимость)
+
+        // ==================== КОНСТАНТЫ ====================
+        const API_BASE_URL = 'https://api.ararat.social/v1'; // Для будущей интеграции с Python
+        const ARMENIAN_EMOJIS = ["😀","😂","🥰","😎","🤔","😴","🤩","😍","🇦🇲","🏔️","🍇","🍷","📜","⚔️","🛡️","🎭","🎨","🏛️","🕍","⛪️"];
+
+        // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
+        let state = {
+            currentUser: null,
+            currentTheme: localStorage.getItem('theme') || 'dark',
+            currentLanguage: localStorage.getItem('language') || 'hy',
+            selectedEmoji: null,
+            registrationStep: 1,
+            mediaStream: null,
+            mediaRecorder: null,
+            recordedChunks: [],
+            recordingTime: 0,
+            recordingTimer: null,
+            isRecording: false,
+            currentVideo: null,
+            postMedia: [],
+            searchTimeout: null,
+            captchaCode: '',
+            currentSlide: 0,
+            totalSlides: 4,
+            users: JSON.parse(localStorage.getItem('ararat_users') || '[]'),
+            posts: JSON.parse(localStorage.getItem('ararat_posts') || '[]'),
+            videos: JSON.parse(localStorage.getItem('ararat_videos') || '[]'),
+            clans: JSON.parse(localStorage.getItem('ararat_clans') || '[]'),
+            comments: JSON.parse(localStorage.getItem('ararat_comments') || '[]'),
+            armenianStories: JSON.parse(localStorage.getItem('ararat_stories') || '[]'),
+            loginAttempts: 0,
+            lastLoginAttempt: null
+        };
+
+        // ==================== ПЕРЕВОДЫ ====================
+        const TRANSLATIONS = {
+            hy: {
+                appName: "ARARAT — Հայկական սոցիալական ցանց",
+                welcome: "Բարի գալուստ ARARAT",
+                loading: "Բեռնվում է...",
+                error: "Սխալ",
+                success: "Հաջողված",
+                home: "Գլխավոր",
+                feed: "Լента",
+                videos: "Տեսանյութեր",
+                clans: "Կլաններ",
+                profile: "Անձնական էջ",
+                messages: "Հաղորդագրություններ",
+                notifications: "Ծանուցումներ",
+                settings: "Կարգավորումներ",
+                logout: "Դուրս գալ",
+                login: "Մուտք",
+                register: "Գրանցում",
+                search: "Որոնել...",
+                createPost: "Նոր գրառում",
+                recordVideo: "Ձայնագրել",
+                uploadVideo: "Վերբեռնել",
+                like: "Հավանել",
+                comment: "Մեկնաբանել",
+                share: "Կիսվել",
+                follow: "Հետևել",
+                following: "Հետևում եք",
+                chooseEmoji: "Ընտրեք էմոջի",
+                username: "Օգտանուն",
+                displayName: "Անուն",
+                phone: "Հեռախոս",
+                password: "Գաղտնաբառ",
+                confirmPassword: "Հաստատել գաղտնաբառը",
+                email: "Էլ. փոստ",
+                next: "Հաջորդ",
+                back: "Հետ",
+                newPost: "Նոր գրառում",
+                postContent: "Ի՞նչ նորություն կա",
+                postVisibility: "Տեսանելիություն",
+                visibilityPublic: "🌍 Հանրային",
+                visibilityFriends: "👥 Ընկերներ",
+                visibilityClan: "🎭 Կլան",
+                addPhoto: "📷 Նկար",
+                addVideo: "🎥 Տեսանյութ",
+                takeScreenshot: "📸 Սքրինշոթ",
+                publish: "Հրապարակել",
+                videoTitle: "Վերնագիր",
+                videoDescription: "Նկարագրություն",
+                videoTags: "Թեգեր",
+                firstTake: "🎬 Առաջին դուբլ",
+                recording: "● Ձայնագրություն",
+                stopRecording: "■ Կանգ",
+                saveVideo: "Պահպանել",
+                chooseFile: "Ընտրեք ֆայլ",
+                upload: "Վերբեռնել",
+                joinClan: "Միանալ",
+                clanMembers: "անդամ",
+                clanRank: "Դիրք",
+                noPosts: "Գրառումներ չկան",
+                noVideos: "Տեսանյութեր չկան",
+                beFirst: "Եղեք առաջինը",
+                fieldRequired: "Լրացրեք դաշտը",
+                usernameTaken: "Օգտանունը զբաղված է",
+                passwordMismatch: "Գաղտնաբառերը չեն համընկնում",
+                invalidEmail: "Անվավեր էլ. փոստ",
+                invalidPhone: "Անվավեր հեռախոս",
+                loginError: "Սխալ տվյալներ",
+                captchaError: "Սխալ կոդ",
+                agreeTerms: "Ընդունեք պայմանները",
+                armenianContent: "Հայկական բովանդակություն",
+                armenianHistory: "Հայկական պատմություն",
+                armenianHeroes: "Հայ հերոսներ",
+                armenianCulture: "Հայկական մշակույթ"
+            },
+            ru: {
+                appName: "ARARAT — Армянская соцсеть",
+                welcome: "Добро пожаловать в ARARAT",
+                loading: "Загрузка...",
+                error: "Ошибка",
+                success: "Успешно",
+                home: "Главная",
+                feed: "Лента",
+                videos: "Видео",
+                clans: "Кланы",
+                profile: "Профиль",
+                messages: "Сообщения",
+                notifications: "Уведомления",
+                settings: "Настройки",
+                logout: "Выйти",
+                login: "Вход",
+                register: "Регистрация",
+                search: "Поиск...",
+                createPost: "Создать пост",
+                recordVideo: "Записать",
+                uploadVideo: "Загрузить",
+                like: "Нравится",
+                comment: "Комментировать",
+                share: "Поделиться",
+                follow: "Подписаться",
+                following: "Вы подписаны",
+                chooseEmoji: "Выберите эмодзи",
+                username: "Имя пользователя",
+                displayName: "Имя",
+                phone: "Телефон",
+                password: "Пароль",
+                confirmPassword: "Подтвердите пароль",
+                email: "Email",
+                next: "Далее",
+                back: "Назад",
+                newPost: "Новый пост",
+                postContent: "Что нового?",
+                postVisibility: "Видимость",
+                visibilityPublic: "🌍 Публичный",
+                visibilityFriends: "👥 Друзья",
+                visibilityClan: "🎭 Клан",
+                addPhoto: "📷 Фото",
+                addVideo: "🎥 Видео",
+                takeScreenshot: "📸 Скриншот",
+                publish: "Опубликовать",
+                videoTitle: "Название",
+                videoDescription: "Описание",
+                videoTags: "Теги",
+                firstTake: "🎬 Первый дубль",
+                recording: "● Запись",
+                stopRecording: "■ Стоп",
+                saveVideo: "Сохранить",
+                chooseFile: "Выберите файл",
+                upload: "Загрузить",
+                joinClan: "Вступить",
+                clanMembers: "участников",
+                clanRank: "Ранг",
+                noPosts: "Нет постов",
+                noVideos: "Нет видео",
+                beFirst: "Будьте первым",
+                fieldRequired: "Заполните поле",
+                usernameTaken: "Имя занято",
+                passwordMismatch: "Пароли не совпадают",
+                invalidEmail: "Неверный email",
+                invalidPhone: "Неверный телефон",
+                loginError: "Неверные данные",
+                captchaError: "Неверный код",
+                agreeTerms: "Примите условия",
+                armenianContent: "Армянский контент",
+                armenianHistory: "Армянская история",
+                armenianHeroes: "Армянские герои",
+                armenianCulture: "Армянская культура"
+            },
+            en: {
+                appName: "ARARAT — Armenian Social Network",
+                welcome: "Welcome to ARARAT",
+                loading: "Loading...",
+                error: "Error",
+                success: "Success",
+                home: "Home",
+                feed: "Feed",
+                videos: "Videos",
+                clans: "Clans",
+                profile: "Profile",
+                messages: "Messages",
+                notifications: "Notifications",
+                settings: "Settings",
+                logout: "Logout",
+                login: "Login",
+                register: "Register",
+                search: "Search...",
+                createPost: "Create post",
+                recordVideo: "Record",
+                uploadVideo: "Upload",
+                like: "Like",
+                comment: "Comment",
+                share: "Share",
+                follow: "Follow",
+                following: "Following",
+                chooseEmoji: "Choose emoji",
+                username: "Username",
+                displayName: "Display name",
+                phone: "Phone",
+                password: "Password",
+                confirmPassword: "Confirm password",
+                email: "Email",
+                next: "Next",
+                back: "Back",
+                newPost: "New post",
+                postContent: "What's new?",
+                postVisibility: "Visibility",
+                visibilityPublic: "🌍 Public",
+                visibilityFriends: "👥 Friends",
+                visibilityClan: "🎭 Clan",
+                addPhoto: "📷 Photo",
+                addVideo: "🎥 Video",
+                takeScreenshot: "📸 Screenshot",
+                publish: "Publish",
+                videoTitle: "Title",
+                videoDescription: "Description",
+                videoTags: "Tags",
+                firstTake: "🎬 First take",
+                recording: "● Recording",
+                stopRecording: "■ Stop",
+                saveVideo: "Save",
+                chooseFile: "Choose file",
+                upload: "Upload",
+                joinClan: "Join",
+                clanMembers: "members",
+                clanRank: "Rank",
+                noPosts: "No posts",
+                noVideos: "No videos",
+                beFirst: "Be first",
+                fieldRequired: "Field required",
+                usernameTaken: "Username taken",
+                passwordMismatch: "Passwords don't match",
+                invalidEmail: "Invalid email",
+                invalidPhone: "Invalid phone",
+                loginError: "Invalid credentials",
+                captchaError: "Invalid captcha",
+                agreeTerms: "Agree to terms",
+                armenianContent: "Armenian content",
+                armenianHistory: "Armenian history",
+                armenianHeroes: "Armenian heroes",
+                armenianCulture: "Armenian culture"
+            }
+        };
+
+        // ==================== УТИЛИТЫ ====================
+        function t(key) {
+            return TRANSLATIONS[state.currentLanguage][key] || key;
+        }
+
+        function showLoader() {
+            document.getElementById('loader').classList.add('active');
+        }
+
+        function hideLoader() {
+            document.getElementById('loader').classList.remove('active');
+        }
+
+        function showToast(message, type = 'info', duration = 5000) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icons = {
+                success: '✅',
+                error: '❌',
+                warning: '⚠️',
+                info: 'ℹ️'
+            };
+
+            toast.innerHTML = `
+                <div class="toast-icon">${icons[type]}</div>
+                <div class="toast-content">
+                    <div class="toast-title">${type === 'success' ? 'Հաջողություն' : type === 'error' ? 'Սխալ' : 'Տեղեկություն'}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.style.animation = 'slideInRight 0.3s reverse';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, duration);
+        }
+
+        function showModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function saveDB() {
+            localStorage.setItem('ararat_users', JSON.stringify(state.users));
+            localStorage.setItem('ararat_posts', JSON.stringify(state.posts));
+            localStorage.setItem('ararat_videos', JSON.stringify(state.videos));
+            localStorage.setItem('ararat_clans', JSON.stringify(state.clans));
+            localStorage.setItem('ararat_comments', JSON.stringify(state.comments));
+            localStorage.setItem('ararat_stories', JSON.stringify(state.armenianStories));
+        }
+
+        // API симуляция для будущей интеграции с Python
+        async function apiRequest(endpoint, method = 'GET', data = null) {
+            // В будущем здесь будет реальный API запрос к Python бэкенду
+            console.log(`API Request: ${method} ${endpoint}`, data);
+
+            // Симуляция ответа
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({ success: true, data: null });
+                }, 500);
+            });
+        }
+
+        // ==================== ЗАЩИТА ОТ БОТОВ ====================
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+            let captcha = '';
+            for (let i = 0; i < 6; i++) {
+                captcha += chars[Math.floor(Math.random() * chars.length)];
+            }
+            state.captchaCode = captcha;
+
+            const captchaEl = document.getElementById('captchaText');
+            if (captchaEl) {
+                captchaEl.textContent = captcha;
+            }
+        }
+
+        function refreshCaptcha() {
+            generateCaptcha();
+        }
+
+        function validateCaptcha() {
+            const input = document.getElementById('captchaInput')?.value.trim().toUpperCase();
+            return input === state.captchaCode;
+        }
+
+        // Лимит попыток входа
+        function checkLoginAttempts() {
+            const now = Date.now();
+            if (state.lastLoginAttempt && now - state.lastLoginAttempt < 300000) { // 5 минут
+                if (state.loginAttempts >= 5) {
+                    showToast('Չափից շատ փորձեր: Փորձեք 5 րոպեից', 'error');
+                    return false;
+                }
+            } else {
+                state.loginAttempts = 0;
+            }
+            return true;
+        }
+
+        // ==================== ТЕМА ====================
+        function toggleTheme() {
+            state.currentTheme = state.currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.className = `theme-${state.currentTheme}`;
+            localStorage.setItem('theme', state.currentTheme);
+            document.getElementById('themeIcon').textContent = state.currentTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // ==================== ЯЗЫК ====================
+        function toggleLanguageMenu() {
+            const menu = document.getElementById('languageMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function changeLanguage(lang) {
+            state.currentLanguage = lang;
+            localStorage.setItem('language', lang);
+            updateTranslations();
+            toggleLanguageMenu();
+            showHome();
+        }
+
+        function updateTranslations() {
+            const langIcons = {hy: '🇦🇲', ru: '🇷🇺', en: '🇺🇸'};
+            document.getElementById('currentLang').textContent = langIcons[state.currentLanguage];
+            document.title = t('appName');
+            document.getElementById('searchInput').placeholder = t('search');
+        }
+
+        // ==================== АВТОРИЗАЦИЯ ====================
+        function checkAuth() {
+            const userData = localStorage.getItem('currentUser');
+            if (userData) {
+                state.currentUser = JSON.parse(userData);
+                updateAuthUI();
+                return true;
+            }
+            updateAuthUI();
+            return false;
+        }
+
+        function updateAuthUI() {
+            const authNav = document.getElementById('authNav');
+
+            if (state.currentUser) {
+                authNav.innerHTML = `
+                    <li>
+                        <button class="nav-link" onclick="showProfile()">
+                            <span>${state.currentUser.emoji || '😊'}</span>
+                            <span>${state.currentUser.displayName}</span>
+                        </button>
+                    </li>
+                    <li><button class="btn btn-sm btn-outline" onclick="logout()">${t('logout')}</button></li>
+                `;
+            } else {
+                authNav.innerHTML = `
+                    <li><button class="btn btn-sm btn-outline" onclick="showLogin()">${t('login')}</button></li>
+                    <li><button class="btn btn-sm" onclick="showRegister()">${t('register')}</button></li>
+                `;
+            }
+        }
+
+        // ==================== РЕГИСТРАЦИЯ ====================
+        function showRegister() {
+            if (state.currentUser) {
+                showToast('Դուք արդեն մուտք եք գործել', 'info');
+                return;
+            }
+
+            state.registrationStep = 1;
+            state.selectedEmoji = null;
+            generateCaptcha();
+
+            const emojiGrid = document.getElementById('emojiGrid');
+            emojiGrid.innerHTML = '';
+            ARMENIAN_EMOJIS.forEach(emoji => {
+                const btn = document.createElement('button');
+                btn.className = 'emoji-btn';
+                btn.textContent = emoji;
+                btn.onclick = () => {
+                    document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.selectedEmoji = emoji;
+                };
+                emojiGrid.appendChild(btn);
+            });
+
+            document.getElementById('username').value = '';
+            document.getElementById('displayName').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('captchaInput').value = '';
+            document.getElementById('agreeTerms').checked = false;
+            document.getElementById('usernameError').classList.remove('active');
+
+            document.getElementById('registerStep1').classList.remove('d-none');
+            document.getElementById('registerStep2').classList.add('d-none');
+            document.getElementById('registerNextBtn').classList.remove('d-none');
+            document.getElementById('registerBackBtn').classList.add('d-none');
+            document.getElementById('registerBtn').classList.add('d-none');
+
+            showModal('registerModal');
+        }
+
+        function checkUsername() {
+            const username = document.getElementById('username').value.trim();
+            const errorEl = document.getElementById('usernameError');
+
+            if (username.length < 3) {
+                errorEl.textContent = t('fieldRequired');
+                errorEl.classList.add('active');
+                return false;
+            }
+
+            const exists = state.users.some(u => u.username.toLowerCase() === username.toLowerCase());
+            if (exists) {
+                errorEl.textContent = t('usernameTaken');
+                errorEl.classList.add('active');
+                return false;
+            }
+
+            errorEl.classList.remove('active');
+            return true;
+        }
+
+        function nextStep() {
+            if (state.registrationStep === 1) {
+                const username = document.getElementById('username').value.trim();
+                const displayName = document.getElementById('displayName').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+
+                if (!username || !displayName || !phone || !state.selectedEmoji) {
+                    showToast(t('fieldRequired'), 'error');
+                    return;
+                }
+
+                // Простая валидация армянского телефона
+                const phoneRegex = /^(\+374|0)[0-9]{8}$/;
+                if (!phoneRegex.test(phone)) {
+                    showToast(t('invalidPhone'), 'error');
+                    return;
+                }
+
+                if (!checkUsername()) return;
+
+                state.registrationStep = 2;
+                document.getElementById('registerStep1').classList.add('d-none');
+                document.getElementById('registerStep2').classList.remove('d-none');
+                document.getElementById('registerNextBtn').classList.add('d-none');
+                document.getElementById('registerBackBtn').classList.remove('d-none');
+                document.getElementById('registerBtn').classList.remove('d-none');
+            }
+        }
+
+        function prevStep() {
+            state.registrationStep = 1;
+            document.getElementById('registerStep1').classList.remove('d-none');
+            document.getElementById('registerStep2').classList.add('d-none');
+            document.getElementById('registerNextBtn').classList.remove('d-none');
+            document.getElementById('registerBackBtn').classList.add('d-none');
+            document.getElementById('registerBtn').classList.add('d-none');
+        }
+
+        function register() {
+            const username = document.getElementById('username').value.trim();
+            const displayName = document.getElementById('displayName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const email = document.getElementById('email').value.trim();
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+
+            if (!username || !displayName || !phone || !password || !confirmPassword || !email || !state.selectedEmoji) {
+                showToast(t('fieldRequired'), 'error');
+                return;
+            }
+
+            if (!agreeTerms) {
+                showToast(t('agreeTerms'), 'error');
+                return;
+            }
+
+            if (!validateCaptcha()) {
+                showToast(t('captchaError'), 'error');
+                refreshCaptcha();
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast(t('passwordMismatch'), 'error');
+                return;
+            }
+
+            if (password.length < 8) {
+                showToast('Գաղտնաբառը պետք է լինի առնվազն 8 նիշ', 'error');
+                return;
+            }
+
+            if (!email.includes('@') || !email.includes('.')) {
+                showToast(t('invalidEmail'), 'error');
+                return;
+            }
+
+            if (state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                showToast(t('usernameTaken'), 'error');
+                return;
+            }
+
+            if (state.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+                showToast('Email արդեն գրանցված է', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                username,
+                displayName,
+                phone,
+                email,
+                password: btoa(password), // В реальном проекте использовать хэширование
+                emoji: state.selectedEmoji,
+                bio: '',
+                createdAt: new Date().toISOString(),
+                isAdmin: state.users.length === 0,
+                isVerified: false,
+                clan: null,
+                followers: [],
+                following: [],
+                stats: { posts: 0, videos: 0, likes: 0 }
+            };
+
+            state.users.push(newUser);
+            state.currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            saveDB();
+
+            closeModal('registerModal');
+            updateAuthUI();
+            showHome();
+            showToast(`${t('welcome')}, ${displayName}!`, 'success');
+        }
+
+        // ==================== ВХОД ====================
+        function showLogin() {
+            if (state.currentUser) {
+                showToast('Դուք արդեն մուտք եք գործել', 'info');
+                return;
+            }
+            document.getElementById('loginInput').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('rememberMe').checked = false;
+            showModal('loginModal');
+        }
+
+        function login() {
+            if (!checkLoginAttempts()) return;
+
+            const loginInput = document.getElementById('loginInput').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const remember = document.getElementById('rememberMe').checked;
+
+            state.lastLoginAttempt = Date.now();
+
+            const user = state.users.find(u =>
+                (u.username === loginInput || u.email === loginInput) &&
+                u.password === btoa(password)
+            );
+
+            if (user) {
+                state.loginAttempts = 0;
+                state.currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+
+                closeModal('loginModal');
+                updateAuthUI();
+                showHome();
+                showToast(`${t('welcome')}, ${user.displayName}!`, 'success');
+            } else {
+                state.loginAttempts++;
+                showToast(t('loginError'), 'error');
+            }
+        }
+
+        function logout() {
+            state.currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateAuthUI();
+            showHome();
+            showToast('Դուք դուրս եք եկել', 'info');
+        }
+
+        // ==================== ПОСТЫ ====================
+        function toggleCreateMenu() {
+            const menu = document.getElementById('createMenu');
+            menu.classList.toggle('active');
+        }
+
+        function showCreatePost() {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+            document.getElementById('createMenu').classList.remove('active');
+            document.getElementById('postContent').value = '';
+            document.getElementById('charCount').textContent = '0/1000';
+            state.postMedia = [];
+            document.getElementById('mediaPreview').innerHTML = '';
+            showModal('createPostModal');
+        }
+
+        function updateCharCount() {
+            const content = document.getElementById('postContent').value;
+            document.getElementById('charCount').textContent = `${content.length}/1000`;
+        }
+
+        function addImageToPost() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.multiple = true;
+            input.onchange = (e) => {
+                Array.from(e.target.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        state.postMedia.push({
+                            type: 'image',
+                            url: e.target.result,
+                            name: file.name,
+                            id: 'media_' + Date.now() + '_' + Math.random()
+                        });
+                        updateMediaPreview();
+                    };
+                    reader.readAsDataURL(file);
+                });
+            };
+            input.click();
+        }
+
+        function addVideoToPost() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'video/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const url = URL.createObjectURL(file);
+                    state.postMedia.push({
+                        type: 'video',
+                        url,
+                        name: file.name,
+                        id: 'media_' + Date.now() + '_' + Math.random()
+                    });
+                    updateMediaPreview();
+                }
+            };
+            input.click();
+        }
+
+        function takeScreenshot() {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            showToast('Ստեղծվում է սքրինշոթ...', 'info');
+
+            html2canvas(document.body).then(canvas => {
+                const screenshotUrl = canvas.toDataURL('image/png');
+                state.postMedia.push({
+                    type: 'screenshot',
+                    url: screenshotUrl,
+                    name: 'screenshot.png',
+                    id: 'media_' + Date.now() + '_' + Math.random()
+                });
+                updateMediaPreview();
+                showToast('Սքրինշոթը ավելացված է', 'success');
+            }).catch(error => {
+                showToast('Սքրինշոթի սխալ', 'error');
+            });
+        }
+
+        function addArmenianPattern() {
+            // Добавление армянского орнамента
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 200;
+            const ctx = canvas.getContext('2d');
+
+            // Армянский триколор фон
+            ctx.fillStyle = '#d90012';
+            ctx.fillRect(0, 0, 400, 66);
+            ctx.fillStyle = '#0033a0';
+            ctx.fillRect(0, 66, 400, 68);
+            ctx.fillStyle = '#f2a800';
+            ctx.fillRect(0, 134, 400, 66);
+
+            // Армянский орнамент
+            ctx.fillStyle = 'white';
+            for (let i = 0; i < 10; i++) {
+                ctx.beginPath();
+                ctx.arc(40 + i * 40, 100, 10, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            const patternUrl = canvas.toDataURL('image/png');
+            state.postMedia.push({
+                type: 'image',
+                url: patternUrl,
+                name: 'armenian_pattern.png',
+                id: 'media_' + Date.now() + '_' + Math.random()
+            });
+            updateMediaPreview();
+        }
+
+        function updateMediaPreview() {
+            const preview = document.getElementById('mediaPreview');
+            preview.innerHTML = '';
+
+            state.postMedia.forEach((media, index) => {
+                const item = document.createElement('div');
+                item.className = 'screenshot-item';
+
+                if (media.type === 'image' || media.type === 'screenshot') {
+                    item.innerHTML = `
+                        <img src="${media.url}" alt="${media.name}">
+                        <button class="screenshot-delete" onclick="removeMedia(${index})">×</button>
+                    `;
+                } else if (media.type === 'video') {
+                    item.innerHTML = `
+                        <video src="${media.url}" style="width: 100%; height: 100%; object-fit: cover;"></video>
+                        <button class="screenshot-delete" onclick="removeMedia(${index})">×</button>
+                    `;
+                }
+
+                preview.appendChild(item);
+            });
+        }
+
+        function removeMedia(index) {
+            state.postMedia.splice(index, 1);
+            updateMediaPreview();
+        }
+
+        function createPost() {
+            const content = document.getElementById('postContent').value.trim();
+            const visibility = document.getElementById('postVisibility').value;
+
+            if (!content && state.postMedia.length === 0) {
+                showToast('Ավելացրեք տեքստ կամ մեդիա', 'error');
+                return;
+            }
+
+            const post = {
+                id: 'post_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                userId: state.currentUser.id,
+                content,
+                media: state.postMedia.map(m => ({...m})),
+                visibility,
+                createdAt: new Date().toISOString(),
+                likes: [],
+                comments: 0,
+                shares: 0,
+                views: 0
+            };
+
+            state.posts.unshift(post);
+            const user = state.users.find(u => u.id === state.currentUser.id);
+            if (user) {
+                user.stats.posts = (user.stats.posts || 0) + 1;
+            }
+            saveDB();
+
+            closeModal('createPostModal');
+            document.getElementById('createMenu').classList.remove('active');
+            showFeed();
+            showToast('Գրառումը հրապարակված է', 'success');
+        }
+
+        // ==================== ВИДЕО ====================
+        function showRecordVideo() {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            document.getElementById('createMenu').classList.remove('active');
+            document.getElementById('recordTitle').value = '';
+            document.getElementById('recordDescription').value = '';
+            document.getElementById('firstTake').checked = false;
+            document.getElementById('armenianContent').checked = false;
+            document.getElementById('saveBtn').disabled = true;
+            document.getElementById('timer').textContent = '00:00';
+
+            showModal('recordVideoModal');
+            startCamera();
+        }
+
+        async function startCamera() {
+            try {
+                state.mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 },
+                        facingMode: 'user'
+                    },
+                    audio: true
+                });
+
+                const preview = document.getElementById('cameraPreview');
+                preview.srcObject = state.mediaStream;
+
+                state.mediaRecorder = new MediaRecorder(state.mediaStream, {
+                    mimeType: 'video/webm;codecs=vp8,opus'
+                });
+
+                state.recordedChunks = [];
+
+                state.mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        state.recordedChunks.push(event.data);
+                    }
+                };
+
+                state.mediaRecorder.onstop = () => {
+                    const blob = new Blob(state.recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    window.recordedVideoUrl = url;
+                    document.getElementById('saveBtn').disabled = false;
+                };
+
+            } catch (error) {
+                showToast('Տեսախցիկի սխալ: ' + error.message, 'error');
+            }
+        }
+
+        function toggleRecording() {
+            if (!state.mediaRecorder) return;
+
+            if (!state.isRecording) {
+                state.recordedChunks = [];
+                state.mediaRecorder.start();
+                state.isRecording = true;
+                state.recordingTime = 0;
+
+                document.getElementById('recordBtn').innerHTML = '■';
+                document.getElementById('recordBtn').classList.add('btn-danger');
+
+                state.recordingTimer = setInterval(() => {
+                    state.recordingTime++;
+                    const minutes = Math.floor(state.recordingTime / 60).toString().padStart(2, '0');
+                    const seconds = (state.recordingTime % 60).toString().padStart(2, '0');
+                    document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+
+                    const progress = (state.recordingTime / 300) * 100;
+                    document.querySelector('#recordVideoModal .video-progress-filled').style.width = `${progress}%`;
+
+                    if (state.recordingTime >= 300) {
+                        toggleRecording();
+                    }
+                }, 1000);
+
+            } else {
+                state.mediaRecorder.stop();
+                state.isRecording = false;
+                clearInterval(state.recordingTimer);
+
+                document.getElementById('recordBtn').innerHTML = '●';
+                document.getElementById('recordBtn').classList.remove('btn-danger');
+            }
+        }
+
+        function closeRecordModal() {
+            if (state.mediaStream) {
+                state.mediaStream.getTracks().forEach(track => track.stop());
+                state.mediaStream = null;
+            }
+
+            if (state.recordingTimer) {
+                clearInterval(state.recordingTimer);
+                state.recordingTimer = null;
+            }
+
+            state.isRecording = false;
+            state.recordedChunks = [];
+            window.recordedVideoUrl = null;
+
+            closeModal('recordVideoModal');
+        }
+
+        function saveRecordedVideo() {
+            if (!window.recordedVideoUrl) {
+                showToast('Նախ ձայնագրեք տեսանյութ', 'error');
+                return;
+            }
+
+            const title = document.getElementById('recordTitle').value.trim() || 'Իմ տեսանյութը';
+            const description = document.getElementById('recordDescription').value.trim();
+            const isFirstTake = document.getElementById('firstTake').checked;
+            const isArmenian = document.getElementById('armenianContent').checked;
+
+            const video = {
+                id: 'video_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                userId: state.currentUser.id,
+                title,
+                description,
+                url: window.recordedVideoUrl,
+                thumbnail: '',
+                isFirstTake,
+                isArmenian,
+                createdAt: new Date().toISOString(),
+                views: 0,
+                likes: [],
+                comments: 0,
+                shares: 0,
+                duration: state.recordingTime
+            };
+
+            state.videos.unshift(video);
+            const user = state.users.find(u => u.id === state.currentUser.id);
+            if (user) {
+                user.stats.videos = (user.stats.videos || 0) + 1;
+            }
+            saveDB();
+
+            closeRecordModal();
+            showVideos();
+            showToast('Տեսանյութը պահպանված է', 'success');
+        }
+
+        function showUploadVideo() {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            document.getElementById('createMenu').classList.remove('active');
+            document.getElementById('videoFile').value = '';
+            document.getElementById('uploadTitle').value = '';
+            document.getElementById('uploadDescription').value = '';
+            document.getElementById('uploadTags').value = '';
+            document.getElementById('uploadFirstTake').checked = false;
+            document.getElementById('uploadArmenian').checked = false;
+            document.getElementById('uploadPreview').classList.add('d-none');
+            document.getElementById('uploadProgress').classList.add('d-none');
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('uploadPercent').textContent = '0%';
+            document.getElementById('uploadBtn').disabled = false;
+
+            showModal('uploadVideoModal');
+        }
+
+        function previewUploadVideo() {
+            const file = document.getElementById('videoFile').files[0];
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+            const preview = document.getElementById('uploadPreview');
+            const video = document.getElementById('uploadPreviewVideo');
+
+            video.src = url;
+            preview.classList.remove('d-none');
+        }
+
+        function uploadVideo() {
+            const file = document.getElementById('videoFile').files[0];
+            const title = document.getElementById('uploadTitle').value.trim() || 'Իմ տեսանյութը';
+            const description = document.getElementById('uploadDescription').value.trim();
+            const tags = document.getElementById('uploadTags').value.trim();
+            const isFirstTake = document.getElementById('uploadFirstTake').checked;
+            const isArmenian = document.getElementById('uploadArmenian').checked;
+
+            if (!file) {
+                showToast('Ընտրեք տեսանյութի ֆայլ', 'error');
+                return;
+            }
+
+            const progress = document.getElementById('uploadProgress');
+            const progressBar = document.getElementById('progressBar');
+            const uploadPercent = document.getElementById('uploadPercent');
+            const uploadBtn = document.getElementById('uploadBtn');
+
+            progress.classList.remove('d-none');
+            uploadBtn.disabled = true;
+
+            let percent = 0;
+            const interval = setInterval(() => {
+                percent += 5;
+                progressBar.style.width = `${percent}%`;
+                uploadPercent.textContent = `${percent}%`;
+
+                if (percent >= 100) {
+                    clearInterval(interval);
+
+                    const url = URL.createObjectURL(file);
+                    const video = {
+                        id: 'video_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                        userId: state.currentUser.id,
+                        title,
+                        description,
+                        tags: tags ? tags.split(',').map(t => t.trim()) : [],
+                        url,
+                        isFirstTake,
+                        isArmenian,
+                        createdAt: new Date().toISOString(),
+                        views: 0,
+                        likes: [],
+                        comments: 0,
+                        shares: 0,
+                        filename: file.name,
+                        size: file.size,
+                        duration: 0
+                    };
+
+                    state.videos.unshift(video);
+                    const user = state.users.find(u => u.id === state.currentUser.id);
+                    if (user) {
+                        user.stats.videos = (user.stats.videos || 0) + 1;
+                    }
+                    saveDB();
+
+                    setTimeout(() => {
+                        closeModal('uploadVideoModal');
+                        showVideos();
+                        showToast('Տեսանյութը վերբեռնված է', 'success');
+                    }, 500);
+                }
+            }, 50);
+        }
+
+        function showVideos() {
+            const videos = state.videos.slice(0, 20);
+            let videosHtml = '';
+
+            if (videos.length === 0) {
+                videosHtml = `
+                    <div class="card p-5 text-center">
+                        <div style="font-size: 4rem; opacity: 0.5;">🎥</div>
+                        <h3 class="text-gradient mb-2">${t('noVideos')}</h3>
+                        <p class="text-secondary mb-3">${t('beFirst')}</p>
+                        <div class="flex justify-center gap-2">
+                            <button class="btn" onclick="showRecordVideo()">${t('recordVideo')}</button>
+                            <button class="btn btn-outline" onclick="showUploadVideo()">${t('uploadVideo')}</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                videos.forEach(video => {
+                    const user = state.users.find(u => u.id === video.userId) || {displayName: 'Անհայտ', emoji: '😊'};
+
+                    videosHtml += `
+                        <div class="card" onclick="playVideo('${video.id}')" style="cursor: pointer;">
+                            <div class="video-player-container" style="height: 200px;">
+                                <video src="${video.url}" class="video-player" style="height: 200px; object-fit: cover;"></video>
+                                ${video.isFirstTake ? '<div class="badge badge-accent" style="position: absolute; top: 0.5rem; left: 0.5rem;">🎬 First Take</div>' : ''}
+                                ${video.isArmenian ? '<div class="badge badge-armenian" style="position: absolute; top: 0.5rem; right: 0.5rem;">🇦🇲</div>' : ''}
+                                <div style="position: absolute; bottom: 0.5rem; right: 0.5rem; background: rgba(0,0,0,0.8); color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem;">
+                                    ${Math.floor(video.duration / 60)}:${(video.duration % 60).toString().padStart(2, '0')}
+                                </div>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold mb-1">${video.title}</h4>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="post-avatar" style="width: 30px; height: 30px; font-size: 1rem;">${user.emoji}</div>
+                                    <span class="text-secondary">${user.displayName}</span>
+                                </div>
+                                <div class="flex gap-3 text-tertiary">
+                                    <span>👁️ ${video.views}</span>
+                                    <span>❤️ ${video.likes.length}</span>
+                                    <span>💬 ${video.comments}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h1 class="text-gradient text-3xl">${t('videos')}</h1>
+                    <div class="flex gap-2">
+                        <button class="btn" onclick="showRecordVideo()">${t('recordVideo')}</button>
+                        <button class="btn btn-outline" onclick="showUploadVideo()">${t('uploadVideo')}</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-auto gap-4">
+                    ${videosHtml}
+                </div>
+            `;
+        }
+
+        function playVideo(videoId) {
+            const video = state.videos.find(v => v.id === videoId);
+            if (!video) return;
+
+            state.currentVideo = video;
+            const user = state.users.find(u => u.id === video.userId) || {displayName: 'Անհայտ', emoji: '😊'};
+
+            video.views++;
+            saveDB();
+
+            document.getElementById('videoModalTitle').textContent = video.title;
+            document.getElementById('videoDescription').textContent = video.description || 'Նկարագրություն չկա';
+            document.getElementById('videoAuthorAvatar').textContent = user.emoji;
+            document.getElementById('videoAuthorName').textContent = user.displayName;
+            document.getElementById('videoUploadDate').textContent = new Date(video.createdAt).toLocaleDateString();
+            document.getElementById('likeCount').textContent = video.likes.length;
+            document.getElementById('commentCount').textContent = video.comments;
+            document.getElementById('firstTakeBadge').style.display = video.isFirstTake ? 'block' : 'none';
+            document.getElementById('armenianBadge').style.display = video.isArmenian ? 'block' : 'none';
+
+            const liked = state.currentUser && video.likes.includes(state.currentUser.id);
+            document.getElementById('likeIcon').textContent = liked ? '❤️' : '🤍';
+            document.getElementById('likeBtn').classList.toggle('liked', liked);
+
+            const following = state.currentUser && user.followers && user.followers.includes(state.currentUser.id);
+            document.getElementById('followBtn').textContent = following ? t('following') : t('follow');
+
+            const player = document.getElementById('videoPlayer');
+            player.src = video.url;
+            player.load();
+
+            loadComments(videoId);
+
+            showModal('videoPlayerModal');
+        }
+
+        function toggleVideoLike() {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            const index = state.currentVideo.likes.indexOf(state.currentUser.id);
+            if (index > -1) {
+                state.currentVideo.likes.splice(index, 1);
+                document.getElementById('likeIcon').textContent = '🤍';
+                document.getElementById('likeBtn').classList.remove('liked');
+            } else {
+                state.currentVideo.likes.push(state.currentUser.id);
+                document.getElementById('likeIcon').textContent = '❤️';
+                document.getElementById('likeBtn').classList.add('liked');
+
+                const heart = document.getElementById('likeIcon');
+                heart.style.animation = 'pulse 0.5s ease';
+                setTimeout(() => heart.style.animation = '', 500);
+            }
+
+            document.getElementById('likeCount').textContent = state.currentVideo.likes.length;
+            saveDB();
+        }
+
+        function toggleFollow() {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            const videoUser = state.users.find(u => u.id === state.currentVideo.userId);
+            if (!videoUser) return;
+
+            if (!videoUser.followers) videoUser.followers = [];
+
+            const index = videoUser.followers.indexOf(state.currentUser.id);
+            if (index > -1) {
+                videoUser.followers.splice(index, 1);
+                document.getElementById('followBtn').textContent = t('follow');
+            } else {
+                videoUser.followers.push(state.currentUser.id);
+                document.getElementById('followBtn').textContent = t('following');
+            }
+
+            saveDB();
+        }
+
+        function loadComments(videoId) {
+            const comments = state.comments.filter(c => c.videoId === videoId).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            const section = document.getElementById('commentsSection');
+
+            if (comments.length === 0) {
+                section.innerHTML = '<p class="text-center text-tertiary">Մեկնաբանություններ չկան</p>';
+                return;
+            }
+
+            let commentsHtml = '';
+            comments.forEach(comment => {
+                const user = state.users.find(u => u.id === comment.userId) || {displayName: 'Անհայտ', emoji: '😊'};
+                commentsHtml += `
+                    <div class="flex gap-2 mb-3">
+                        <div class="post-avatar" style="width: 40px; height: 40px; font-size: 1.25rem;">${user.emoji}</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-bold">${user.displayName}</span>
+                                <span class="text-tertiary text-xs">${new Date(comment.createdAt).toLocaleDateString()}</span>
+                            </div>
+                            <div class="bg-ararat-medium p-2 rounded">${comment.text}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            section.innerHTML = commentsHtml;
+        }
+
+        function addComment() {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            const comment = {
+                id: 'comment_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                videoId: state.currentVideo.id,
+                userId: state.currentUser.id,
+                text,
+                createdAt: new Date().toISOString()
+            };
+
+            state.comments.push(comment);
+            state.currentVideo.comments++;
+            saveDB();
+
+            input.value = '';
+            loadComments(state.currentVideo.id);
+            document.getElementById('commentCount').textContent = state.currentVideo.comments;
+
+            showToast('Մեկնաբանությունը ավելացված է', 'success');
+        }
+
+        // ==================== QR КОД ====================
+        function showQRCode() {
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+
+            const url = window.location.href + '#video_' + state.currentVideo.id;
+            QRCode.toCanvas(document.createElement('canvas'), url, { width: 200 }, function (error, canvas) {
+                if (error) {
+                    showToast('QR սխալ', 'error');
+                    return;
+                }
+                qrContainer.innerHTML = '';
+                qrContainer.appendChild(canvas);
+            });
+
+            showModal('qrModal');
+        }
+
+        // ==================== АРМЯНСКИЕ ИСТОРИИ ====================
+        function showArmenianStories() {
+            state.currentSlide = 0;
+            updateCarousel();
+            showModal('armenianStoryModal');
+        }
+
+        function changeSlide(direction) {
+            state.currentSlide = (state.currentSlide + direction + state.totalSlides) % state.totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            state.currentSlide = index;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const carousel = document.getElementById('carouselInner');
+            if (carousel) {
+                carousel.style.transform = `translateX(-${state.currentSlide * 100}%)`;
+            }
+
+            const dots = document.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, index) => {
+                if (index === state.currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function showArmenianFacts() {
+            document.getElementById('armenianContent').innerHTML = `
+                <h3 class="text-gradient mb-2">📜 Հայաստանի փաստեր</h3>
+                <p>• Հայաստանը առաջին երկիրն է, որը քրիստոնեությունը ընդունել է որպես պետական կրոն (301 թ.)</p>
+                <p>• Հայոց այբուբենը ստեղծվել է 405 թ. և ունի 39 տառ</p>
+                <p>• Արարատ լեռը հայոց սուրբ խորհրդանիշն է</p>
+                <p>• Հայկական խաչքարերը ՅՈՒՆԵՍԿՕ-ի ժառանգություն են</p>
+                <p>• Աշխարհում կա մոտ 10-12 միլիոն հայ</p>
+            `;
+        }
+
+        function showArmenianHeroes() {
+            document.getElementById('armenianContent').innerHTML = `
+                <h3 class="text-gradient mb-2">🦸 Հայ հերոսներ</h3>
+                <p>• Վարդան Մամիկոնյան (Ավարայրի ճակատամարտ)</p>
+                <p>• Անդրանիկ Օզանյան (Ազգային հերոս)</p>
+                <p>• Մոնթե Մելքոնյան (Արցախյան ազատամարտ)</p>
+                <p>• Շառլ Ազնավուր (Համաշխարհային մշակույթ)</p>
+                <p>• Տիգրան Պետրոսյան (Շախմատի չեմպիոն)</p>
+            `;
+        }
+
+        function showArmenianCulture() {
+            document.getElementById('armenianContent').innerHTML = `
+                <h3 class="text-gradient mb-2">🎭 Հայկական մշակույթ</h3>
+                <p>• Խորոված, դոլմա, լավաշ — հայկական խոհանոց</p>
+                <p>• Կոմիտաս — հայկական երաժշտության հայր</p>
+                <p>• Մարտիրոս Սարյան — մեծ նկարիչ</p>
+                <p>• Հայկական դուդուկ — ՅՈՒՆԵՍԿՕ-ի ժառանգություն</p>
+                <p>• Վարդավառ, Տրնդեզ — ավանդական տոներ</p>
+            `;
+        }
+
+        function createArmenianStory() {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            showToast('Պատմության ստեղծում...', 'info');
+            // В будущем здесь будет создание армянской истории
+            showArmenianStories();
+        }
+
+        // ==================== ГЛАВНАЯ ====================
+        function showHome() {
+            if (!state.currentUser) {
+                document.getElementById('contentArea').innerHTML = `
+                    <div class="card p-5 text-center animate__animated animate__fadeIn">
+                        <div style="font-size: 5rem;" class="text-gradient animate__animated animate__bounceIn">🏔️</div>
+                        <h1 class="text-gradient text-4xl mb-2">${t('welcome')}</h1>
+                        <p class="text-secondary text-lg mb-4">ARARAT — հայկական սոցիալական ցանց</p>
+                        <div class="flex justify-center gap-3">
+                            <button class="btn btn-lg" onclick="showRegister()">${t('register')}</button>
+                            <button class="btn btn-lg btn-outline" onclick="showLogin()">${t('login')}</button>
+                        </div>
+                        <div class="mt-4 flex justify-center gap-4">
+                            <span class="badge badge-armenian">🇦🇲 301</span>
+                            <span class="badge badge-primary">📜 405</span>
+                            <span class="badge badge-accent">🏔️ 5165</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                showFeed();
+            }
+        }
+
+        function showFeed() {
+            if (!state.currentUser) {
+                showHome();
+                return;
+            }
+
+            const posts = state.posts.filter(post => {
+                if (post.visibility === 'public') return true;
+                if (post.visibility === 'friends' && post.userId === state.currentUser.id) return true;
+                if (post.visibility === 'clan' && state.currentUser.clan) {
+                    const postUser = state.users.find(u => u.id === post.userId);
+                    return postUser && postUser.clan === state.currentUser.clan;
+                }
+                return post.userId === state.currentUser.id;
+            }).slice(0, 20);
+
+            let postsHtml = '';
+
+            if (posts.length === 0) {
+                postsHtml = `
+                    <div class="card p-5 text-center">
+                        <div style="font-size: 4rem; opacity: 0.5;">📱</div>
+                        <h3 class="text-gradient mb-2">${t('noPosts')}</h3>
+                        <p class="text-secondary mb-3">${t('beFirst')}</p>
+                        <button class="btn" onclick="showCreatePost()">${t('createPost')}</button>
+                    </div>
+                `;
+            } else {
+                posts.forEach(post => {
+                    const user = state.users.find(u => u.id === post.userId) || {displayName: 'Անհայտ', emoji: '😊'};
+                    const liked = state.currentUser && post.likes.includes(state.currentUser.id);
+
+                    let mediaHtml = '';
+                    if (post.media && post.media.length > 0) {
+                        post.media.forEach(media => {
+                            if (media.type === 'image' || media.type === 'screenshot') {
+                                mediaHtml += `<img src="${media.url}" class="w-full rounded mt-2" style="max-height: 400px; object-fit: cover;" alt="Media">`;
+                            } else if (media.type === 'video') {
+                                mediaHtml += `<video src="${media.url}" class="w-full rounded mt-2" style="max-height: 400px;" controls></video>`;
+                            }
+                        });
+                    }
+
+                    postsHtml += `
+                        <div class="post">
+                            <div class="post-header">
+                                <div class="post-avatar">${user.emoji}</div>
+                                <div class="post-info">
+                                    <div class="post-author">${user.displayName}</div>
+                                    <div class="post-date">${new Date(post.createdAt).toLocaleDateString()}</div>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                ${post.content ? `<p class="mb-3">${post.content}</p>` : ''}
+                                ${mediaHtml}
+                            </div>
+                            <div class="post-stats">
+                                <div class="post-stat">
+                                    <span>❤️</span>
+                                    <span>${post.likes.length}</span>
+                                </div>
+                                <div class="post-stat">
+                                    <span>💬</span>
+                                    <span>${post.comments}</span>
+                                </div>
+                                <div class="post-stat">
+                                    <span>🔄</span>
+                                    <span>${post.shares}</span>
+                                </div>
+                                <div class="post-stat">
+                                    <span>👁️</span>
+                                    <span>${post.views}</span>
+                                </div>
+                            </div>
+                            <div class="post-actions">
+                                <button class="post-action ${liked ? 'liked' : ''}" onclick="likePost('${post.id}')">
+                                    <span>${liked ? '❤️' : '🤍'}</span>
+                                    <span>${liked ? 'Հավանել եք' : 'Հավանել'}</span>
+                                </button>
+                                <button class="post-action" onclick="showPostComments('${post.id}')">
+                                    <span>💬</span>
+                                    <span>Մեկնաբանել</span>
+                                </button>
+                                <button class="post-action" onclick="sharePost('${post.id}')">
+                                    <span>🔄</span>
+                                    <span>Կիսվել</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h1 class="text-gradient text-3xl">${t('feed')}</h1>
+                    <button class="btn" onclick="showCreatePost()">+ ${t('createPost')}</button>
+                </div>
+                <div class="posts-container">
+                    ${postsHtml}
+                </div>
+            `;
+        }
+
+        function likePost(postId) {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            const post = state.posts.find(p => p.id === postId);
+            if (!post) return;
+
+            const index = post.likes.indexOf(state.currentUser.id);
+            if (index > -1) {
+                post.likes.splice(index, 1);
+            } else {
+                post.likes.push(state.currentUser.id);
+            }
+
+            saveDB();
+            showFeed();
+        }
+
+        // ==================== КЛАНЫ ====================
+        function showClans() {
+            if (state.clans.length === 0) {
+                state.clans = [
+                    {id: 'clan_1', emoji: '🏔️', name: 'Արարատ', members: 5165, points: 51650, description: 'Մեր սուրբ լեռան պաշտպաններ'},
+                    {id: 'clan_2', emoji: '📜', name: 'Մեսրոպյան', members: 405, points: 4050, description: 'Գրերի և գիտության սիրահարներ'},
+                    {id: 'clan_3', emoji: '⚔️', name: 'Վարդանանք', members: 451, points: 4510, description: 'Հայրենիքի պաշտպաններ'},
+                    {id: 'clan_4', emoji: '🎭', name: 'Կոմիտաս', members: 1869, points: 18690, description: 'Արվեստի և մշակույթի կրողներ'},
+                    {id: 'clan_5', emoji: '🍇', name: 'Արենի', members: 4011, points: 40110, description: 'Գինեգործների միություն'},
+                    {id: 'clan_6', emoji: '🤖', name: 'Տեխնացի', members: 2024, points: 20240, description: 'Ժամանակակից տեխնոլոգիաներ'}
+                ];
+                saveDB();
+            }
+
+            let clansHtml = '';
+            state.clans.sort((a, b) => b.points - a.points).forEach((clan, index) => {
+                const userInClan = state.currentUser && state.currentUser.clan === clan.id;
+
+                clansHtml += `
+                    <div class="card">
+                        <div class="p-4 text-center">
+                            <div style="font-size: 4rem;" class="animate__animated animate__bounceIn">${clan.emoji}</div>
+                            <h3 class="text-gradient text-xl my-2">${clan.name}</h3>
+                            <p class="text-secondary text-sm mb-2">${clan.description}</p>
+                            <div class="flex justify-center gap-2 mb-2">
+                                <span class="badge badge-primary">${clan.members} ${t('clanMembers')}</span>
+                                <span class="badge badge-accent">${t('clanRank')} #${index + 1}</span>
+                            </div>
+                            <div class="text-lg font-bold text-accent mb-3">${clan.points} ⚡</div>
+                            <button class="btn ${userInClan ? 'btn-armenian' : 'btn-outline'} w-full"
+                                    onclick="${userInClan ? '' : `joinClan('${clan.id}')`}">
+                                ${userInClan ? '✓ Դուք կլանում եք' : t('joinClan')}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="mb-4">
+                    <h1 class="text-gradient text-3xl">${t('clans')}</h1>
+                    <p class="text-secondary">Միացեք հետաքրքիր համայնքներին</p>
+                </div>
+                <div class="grid grid-cols-auto gap-4">
+                    ${clansHtml}
+                </div>
+            `;
+        }
+
+        function joinClan(clanId) {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            const clan = state.clans.find(c => c.id === clanId);
+            if (!clan) return;
+
+            state.currentUser.clan = clanId;
+            const userIndex = state.users.findIndex(u => u.id === state.currentUser.id);
+            if (userIndex !== -1) {
+                state.users[userIndex].clan = clanId;
+                clan.members++;
+                saveDB();
+            }
+
+            localStorage.setItem('currentUser', JSON.stringify(state.currentUser));
+            showClans();
+            showToast(`Դուք միացաք ${clan.name} կլանին!`, 'success');
+        }
+
+        // ==================== ПРОФИЛЬ ====================
+        function showProfile() {
+            if (!state.currentUser) {
+                showLogin();
+                return;
+            }
+
+            const userPosts = state.posts.filter(p => p.userId === state.currentUser.id).length;
+            const userVideos = state.videos.filter(v => v.userId === state.currentUser.id).length;
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="card">
+                    <div style="background: linear-gradient(135deg, var(--armenian-red), var(--armenian-blue), var(--armenian-orange)); height: 200px; border-radius: var(--border-radius-card) var(--border-radius-card) 0 0;"></div>
+                    <div style="padding: 2rem; margin-top: -75px;">
+                        <div class="flex items-start gap-4 flex-wrap">
+                            <div class="post-avatar" style="width: 120px; height: 120px; font-size: 4rem; border: 4px solid var(--ararat-surface);">
+                                ${state.currentUser.emoji}
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-gradient text-3xl">${state.currentUser.displayName}</h2>
+                                <div class="text-secondary mb-2">@${state.currentUser.username}</div>
+                                ${state.currentUser.clan ? `<div class="badge badge-primary mb-2">${state.clans.find(c => c.id === state.currentUser.clan)?.name || state.currentUser.clan}</div>` : ''}
+                                ${state.currentUser.isVerified ? '<span class="badge badge-armenian ml-2">✓ Հաստատված</span>' : ''}
+                                ${state.currentUser.isAdmin ? '<span class="badge badge-danger ml-2">👑 Ադմին</span>' : ''}
+                            </div>
+                            <button class="btn btn-outline" onclick="editProfile()">✏️ Խմբագրել</button>
+                        </div>
+
+                        ${state.currentUser.bio ? `<p class="mt-4 p-3 bg-ararat-medium rounded">${state.currentUser.bio}</p>` : ''}
+
+                        <div class="flex gap-4 mt-4 flex-wrap">
+                            <div class="card flex-1 p-3 text-center">
+                                <div class="text-2xl font-bold text-primary">${userPosts}</div>
+                                <div class="text-secondary">Գրառումներ</div>
+                            </div>
+                            <div class="card flex-1 p-3 text-center">
+                                <div class="text-2xl font-bold text-accent">${userVideos}</div>
+                                <div class="text-secondary">Տեսանյութեր</div>
+                            </div>
+                            <div class="card flex-1 p-3 text-center">
+                                <div class="text-2xl font-bold text-success">${state.currentUser.followers?.length || 0}</div>
+                                <div class="text-secondary">Հետևորդներ</div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 mt-4">
+                            <button class="btn flex-1" onclick="showCreatePost()">📝 Նոր գրառում</button>
+                            <button class="btn btn-outline flex-1" onclick="showMyVideos()">🎥 Իմ տեսանյութերը</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showMyVideos() {
+            if (!state.currentUser) return;
+
+            const videos = state.videos.filter(v => v.userId === state.currentUser.id);
+            let videosHtml = '';
+
+            if (videos.length === 0) {
+                videosHtml = '<p class="text-center text-secondary">Դեռ տեսանյութեր չունեք</p>';
+            } else {
+                videos.forEach(video => {
+                    videosHtml += `
+                        <div class="card" onclick="playVideo('${video.id}')" style="cursor: pointer;">
+                            <div class="video-player-container" style="height: 150px;">
+                                <video src="${video.url}" class="video-player" style="height: 150px; object-fit: cover;"></video>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold mb-1">${video.title}</h4>
+                                <div class="flex gap-3 text-tertiary">
+                                    <span>👁️ ${video.views}</span>
+                                    <span>❤️ ${video.likes.length}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="flex items-center gap-2 mb-4">
+                    <button class="btn btn-secondary btn-sm" onclick="showProfile()">← Հետ</button>
+                    <h2 class="text-gradient text-2xl">Իմ տեսանյութերը</h2>
+                </div>
+                <div class="grid grid-cols-auto gap-4">
+                    ${videosHtml}
+                </div>
+            `;
+        }
+
+        // ==================== ПОИСК ====================
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const resultsDiv = document.getElementById('searchResults');
+
+            if (query.length < 2) {
+                resultsDiv.classList.remove('active');
+                return;
+            }
+
+            clearTimeout(state.searchTimeout);
+            state.searchTimeout = setTimeout(() => {
+                const users = state.users.filter(user =>
+                    user.displayName.toLowerCase().includes(query) ||
+                    user.username.toLowerCase().includes(query)
+                ).slice(0, 5);
+
+                const videos = state.videos.filter(video =>
+                    video.title.toLowerCase().includes(query) ||
+                    (video.description && video.description.toLowerCase().includes(query))
+                ).slice(0, 5);
+
+                if (users.length === 0 && videos.length === 0) {
+                    resultsDiv.innerHTML = '<div class="p-3 text-center text-secondary">Ոչինչ չի գտնվել</div>';
+                } else {
+                    let html = '';
+
+                    if (users.length > 0) {
+                        html += '<div class="p-2 bg-ararat-medium"><strong>Օգտատերեր</strong></div>';
+                        users.forEach(user => {
+                            html += `
+                                <div class="search-result-item" onclick="goToUserProfile('${user.id}')">
+                                    <div class="post-avatar" style="width: 30px; height: 30px; font-size: 1rem;">${user.emoji}</div>
+                                    <div>
+                                        <div class="font-bold">${user.displayName}</div>
+                                        <div class="text-xs text-tertiary">@${user.username}</div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+
+                    if (videos.length > 0) {
+                        html += '<div class="p-2 bg-ararat-medium"><strong>Տեսանյութեր</strong></div>';
+                        videos.forEach(video => {
+                            html += `
+                                <div class="search-result-item" onclick="playVideo('${video.id}')">
+                                    <div>🎥</div>
+                                    <div>
+                                        <div class="font-bold">${video.title}</div>
+                                        <div class="text-xs text-tertiary">${video.views} դիտում</div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+
+                    resultsDiv.innerHTML = html;
+                }
+
+                resultsDiv.classList.add('active');
+            }, 300);
+        }
+
+        function goToUserProfile(userId) {
+            showToast('Պրոֆիլի դիտում մշակման փուլում է', 'info');
+        }
+
+        // ==================== ПРАВИЛА ====================
+        function showTerms() {
+            showModal('termsModal');
+        }
+
+        function showForgotPassword() {
+            showToast('Գաղտնաբառի վերականգնումը մշակման փուլում է', 'info');
+        }
+
+        // Заглушки для будущих функций
+        function showComments() { showToast('Մեկնաբանություններ', 'info'); }
+        function shareVideo() { showToast('Կիսվել', 'info'); }
+        function showPostComments() { showToast('Մեկնաբանություններ', 'info'); }
+        function sharePost() { showToast('Կիսվել', 'info'); }
+        function editProfile() { showToast('Խմբագրում', 'info'); }
+
+        // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.className = `theme-${state.currentTheme}`;
+            document.getElementById('themeIcon').textContent = state.currentTheme === 'dark' ? '☀️' : '🌙';
+
+            updateTranslations();
+            checkAuth();
+            showHome();
+            generateCaptcha();
+
+            // Инициализация карусели
+            state.totalSlides = 4;
+
+            document.getElementById('searchInput').addEventListener('input', handleSearch);
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#createMenu') && !e.target.closest('.fab')) {
+                    document.getElementById('createMenu').classList.remove('active');
+                }
+                if (!e.target.closest('#languageMenu') && !e.target.closest('.dropdown')) {
+                    document.getElementById('languageMenu').style.display = 'none';
+                }
+                if (!e.target.closest('.search-container')) {
+                    document.getElementById('searchResults').classList.remove('active');
+                }
+            });
+
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            document.getElementById('postContent').addEventListener('input', updateCharCount);
+        });
+
+        // ==================== ЭКСПОРТ ====================
+        window.showHome = showHome;
+        window.showFeed = showFeed;
+        window.showVideos = showVideos;
+        window.showClans = showClans;
+        window.showProfile = showProfile;
+        window.showMyVideos = showMyVideos;
+        window.showCreatePost = showCreatePost;
+        window.showRecordVideo = showRecordVideo;
+        window.showUploadVideo = showUploadVideo;
+        window.showLogin = showLogin;
+        window.showRegister = showRegister;
+        window.logout = logout;
+        window.toggleTheme = toggleTheme;
+        window.changeLanguage = changeLanguage;
+        window.toggleLanguageMenu = toggleLanguageMenu;
+        window.closeModal = closeModal;
+        window.createPost = createPost;
+        window.updateCharCount = updateCharCount;
+        window.addImageToPost = addImageToPost;
+        window.addVideoToPost = addVideoToPost;
+        window.takeScreenshot = takeScreenshot;
+        window.addArmenianPattern = addArmenianPattern;
+        window.removeMedia = removeMedia;
+        window.toggleRecording = toggleRecording;
+        window.closeRecordModal = closeRecordModal;
+        window.saveRecordedVideo = saveRecordedVideo;
+        window.previewUploadVideo = previewUploadVideo;
+        window.uploadVideo = uploadVideo;
+        window.playVideo = playVideo;
+        window.toggleVideoLike = toggleVideoLike;
+        window.toggleFollow = toggleFollow;
+        window.addComment = addComment;
+        window.likePost = likePost;
+        window.joinClan = joinClan;
+        window.handleSearch = handleSearch;
+        window.toggleCreateMenu = toggleCreateMenu;
+        window.showArmenianStories = showArmenianStories;
+        window.changeSlide = changeSlide;
+        window.goToSlide = goToSlide;
+        window.showArmenianFacts = showArmenianFacts;
+        window.showArmenianHeroes = showArmenianHeroes;
+        window.showArmenianCulture = showArmenianCulture;
+        window.createArmenianStory = createArmenianStory;
+        window.showQRCode = showQRCode;
+        window.refreshCaptcha = refreshCaptcha;
+        window.showTerms = showTerms;
+        window.showForgotPassword = showForgotPassword;
+        window.showComments = showComments;
+        window.shareVideo = shareVideo;
+        window.showPostComments = showPostComments;
+        window.sharePost = sharePost;
+        window.editProfile = editProfile;
+    </script>
+</body>
+</html>
